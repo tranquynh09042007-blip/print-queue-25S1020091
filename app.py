@@ -27,17 +27,18 @@ def xem_hang_doi():
 
 def in_tiep():
     global giay_con
-    if not hang_doi:
+    if len(hang_doi) == 0:
         return None
 
-    lenh = hang_doi[0]
-    so_trang = lenh["so_trang"]
+    lenh_dau = hang_doi[0]
+    so_trang = lenh_dau["so_trang"]
     if so_trang > giay_con:
         return None
 
     giay_con -= so_trang
     hang_doi.pop(0)
-    return lenh["ma_sv"], so_trang * GIA_TRANG
+    thanh_tien = so_trang * GIA_TRANG
+    return lenh_dau["ma_sv"], thanh_tien
 
 
 if __name__ == "__main__":
