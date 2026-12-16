@@ -20,25 +20,25 @@ def gui_lenh_in(ma_sv, so_trang):
 def xem_hang_doi():
     tong_trang = 0
     for stt, lenh in enumerate(hang_doi, start=1):
-        print(f"{stt}. MSSV: {lenh['ma_sv']} - Trang: {lenh['so_trang']}")
+        print(f"{stt}. MSSV: {lenh['ma_sv']} - So trang: {lenh['so_trang']}")
         tong_trang += lenh["so_trang"]
     return tong_trang
 
 
 def in_tiep():
     global giay_con
-    if len(hang_doi) == 0:
-        return None
+    if not hang_doi:
+        return -1
 
     lenh_dau = hang_doi[0]
     so_trang = lenh_dau["so_trang"]
     if so_trang > giay_con:
-        return None
+        return -1
 
-    giay_con -= so_trang
+    print(f"Dang in - MSSV: {lenh_dau['ma_sv']} - So trang: {so_trang}")
     hang_doi.pop(0)
-    thanh_tien = so_trang * GIA_TRANG
-    return lenh_dau["ma_sv"], thanh_tien
+    giay_con -= so_trang
+    return so_trang * GIA_TRANG
 
 
 if __name__ == "__main__":
