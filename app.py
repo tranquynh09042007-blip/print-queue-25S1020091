@@ -1,4 +1,3 @@
-cat << 'EOF' > app.py
 GIA_TRANG = 400
 TRANG_TOI_DA = 20
 giay_con = 30
@@ -7,7 +6,14 @@ hang_doi = []  # mỗi lệnh in: {"ma_sv": ..., "so_trang": ...}, theo thứ t�
 
 
 def gui_lenh_in(ma_sv, so_trang):
-    pass
+    if so_trang < 1 or so_trang > TRANG_TOI_DA:
+        return False
+
+    for lenh in hang_doi:
+        if lenh["ma_sv"] == ma_sv:
+            return False
+
+    return True
 
 
 def xem_hang_doi():
@@ -20,4 +26,3 @@ def in_tiep():
 
 if __name__ == "__main__":
     print("Hàng đợi in phòng máy")
-EOF
